@@ -5,11 +5,12 @@
 ## Purpose
 
 Bale userbot adapter (Shape C) for PlayTalk's **shared company Bale account**.
-Runs on the staging VPS `5.42.223.209` as `bale-platform.service`.
+Runs on the `steach-stage` VPS (`5.42.223.209`) as `bale-platform.service`.
 
-Whether `nexa-backend` also runs on this host is unconfirmed. Dify moves to the
-new `playtalk-stage` server (`5.57.39.179`) when it activates; the adapter stays
-on the staging VPS until Erfan decides otherwise.
+`nexa-backend` belongs to Nexa, a project separate from PlayTalk, and is
+unrelated to this adapter — nothing is deployed on the Nexa server. Dify moves
+to the new `playtalk-stage` server (`5.57.39.179`) when it activates; the
+adapter stays on the staging VPS.
 
 ## VPS layout
 
