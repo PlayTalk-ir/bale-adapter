@@ -25,14 +25,15 @@ templates in `panel_ui.py` (no Jinja2).
 | `/system` | paths, KB facts tail, runner log tail |
 | `/api` | HTTP API queue, request log, intake stats, create API bearer keys |
 | `/job`, `/api/job` | one background job at a time, log polled every 2s |
-| `/login`, `/logout` | operator token → signed cookie |
+| `/login`, `/logout` | username + password → signed cookie |
 
 ## Security
 
-* one operator token (`BALE_PANEL_TOKEN`, or a random one printed at startup);
-  `hmac.compare_digest` + 1s sleep on failure;
-* cookie = `<expiry>.<hmac>` signed with the token (`panel_auth.make_session`),
-  `HttpOnly`, `SameSite=Strict`, 7-day TTL;
+* login with username + password (`BALE_PANEL_USER` / `BALE_PANEL_PASSWORD`
+  in `.env.secrets`); `hmac.compare_digest` + 1s sleep on failure;
+* cookie = `<expiry>.<hmac>` signed with `BALE_PANEL_TOKEN`
+  (`panel_auth.make_session`), `HttpOnly`, `SameSite=Strict`, 7-day TTL.
+  The token only signs the session cookie — it is not the login password;
 * every state-changing POST carries `_csrf` derived from the cookie;
 * default bind `127.0.0.1:8090` — expose through an SSH tunnel, never public;
 * all customer text is rendered via `panel_ui.esc`; pre-rendered markup must be

@@ -2,6 +2,8 @@
 
 Run **bale-adapter** as a Compose service on the same external Docker network as Steach/Laravel. Laravel calls `http://bale-adapter:8787` — **no host port** is published.
 
+> Live deployment is systemd on the staging VPS (see `.ai/architecture/deploy.md`); this Docker setup is a documented alternative for other hosting, not the live path.
+
 > **One session only:** Bale allows a single active userbot session per account. Stop the legacy **systemd** `bale-platform.service` (and any other host using the same session) before starting Docker. Do not run `support_cli.py` on the host against the same session file; use `docker compose exec` inside this stack instead.
 
 ## Prerequisites
